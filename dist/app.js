@@ -166,6 +166,7 @@ $('reset').addEventListener('click', () => {
   $('auto-read').checked=false;
   $('force-text').checked=false;
   changeStep(() => {state.selected=0;state.completed=RUNS.map(()=>0);});
+  setStatus('Demo reset. All runs are at 0%. ' + $('speech-status').textContent);
 });
 if (nativeSpeech) window.speechSynthesis.addEventListener('voiceschanged', updateVoices);
 function updateNetwork() { $('network').textContent=navigator.onLine?'Online':'Offline'; }

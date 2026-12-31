@@ -57,3 +57,46 @@ test('forced text fallback remains enabled across step changes',()=>{
 test('run completion, previous step and persistence work',()=>{
  const t=setup();for(let i=0;i<4;i++)t.$('next').fire('click');assert.equal(t.$('next').disabled,true);assert.equal(t.$('step-title').textContent,'All steps complete');t.$('back').fire('click');assert.equal(t.$('progress').value,3);const restored=setup({persisted:t.saved});assert.equal(restored.$('step-title').textContent,'Save the practice note');
 });
+
+test('reset clears all three runs, selects the first step, and survives reload',()=>{
+ const t=setup();
+ t.$('next').fire('click');
+ t.$('runs').children[1].fire('click'); t.$('next').fire('click');
+ t.$('runs').children[2].fire('click'); t.$('next').fire('click');
+ assert.deepEqual(JSON.parse(t.saved).completed,[1,1,1]);
+ t.$('reset').fire('click');
+ assert.deepEqual(JSON.parse(t.saved),{selected:0,completed:[0,0,0]});
+ assert.equal(t.$('progress').value,0);
+ assert.equal(t.$('progress-percent').textContent,'0%');
+ assert.equal(t.$('step-title').textContent,'Confirm the run ID');
+ assert.match(t.$('speech-status').textContent,/Demo reset/);
+ const restored=setup({persisted:t.saved});
+ assert.equal(restored.$('progress').value,0);
+ assert.equal(restored.$('step-title').textContent,'Confirm the run ID');
+ assert.deepEqual(JSON.parse(t.saved).completed,[0,0,0]);
+});
+test('reset stops active speech and turns off auto-read and simulated fallback',()=>{
+ const t=setup({speechMode:'hang'});
+ t.$('auto-read').checked=true; t.$('auto-read').fire('change');
+ assert.equal(t.$('stop').disabled,false);
+ const count=t.cancels;
+ const old=t.utterances.at(-1);
+ t.$('reset').fire('click');
+ assert.ok(t.cancels>count);
+ assert.equal(t.$('auto-read').checked,false);
+ assert.equal(t.$('stop').disabled,true);
+ assert.equal(t.utterances.length,1);
+ old.onstart(); old.onend();
+ assert.match(t.$('speech-status').textContent,/Demo reset/);
+ t.$('force-text').checked=true; t.$('force-text').fire('change');
+ t.$('reset').fire('click');
+ assert.equal(t.$('force-text').checked,false);
+ assert.equal(t.$('read').disabled,false);
+});
+test('reset remains usable in browsers with no native speech API',()=>{
+ const t=setup({available:false});
+ t.$('next').fire('click'); t.$('reset').fire('click');
+ assert.equal(t.$('progress').value,0);
+ assert.equal(t.$('read').disabled,true);
+ assert.match(t.$('speech-status').textContent,/Demo reset.*Text-only fallback/);
+});

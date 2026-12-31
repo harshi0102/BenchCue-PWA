@@ -1,17 +1,20 @@
-✔ run list loads and selecting a different run updates next step (5.479087ms)
-✔ manual read speaks exact current step without completing it (1.584127ms)
-✔ automatic reading speaks current step then next explicitly selected step (1.410781ms)
-✔ missing native API disables speech but next step remains usable (1.070795ms)
-✔ native synthesis error switches to text and disables automatic cue (1.222976ms)
-✔ no speech start triggers timeout and fallback (1.07526ms)
-✔ stop cancels pending speech and leaves checklist unchanged (1.796294ms)
-✔ forced text fallback remains enabled across step changes (1.146356ms)
-✔ run completion, previous step and persistence work (4.70456ms)
-ℹ tests 9
+✔ run list loads and selecting a different run updates next step (14.463588ms)
+✔ manual read speaks exact current step without completing it (5.374962ms)
+✔ automatic reading speaks current step then next explicitly selected step (4.037948ms)
+✔ missing native API disables speech but next step remains usable (3.807191ms)
+✔ native synthesis error switches to text and disables automatic cue (3.860114ms)
+✔ no speech start triggers timeout and fallback (2.409633ms)
+✔ stop cancels pending speech and leaves checklist unchanged (4.096606ms)
+✔ forced text fallback remains enabled across step changes (4.712904ms)
+✔ run completion, previous step and persistence work (9.132385ms)
+✔ reset clears all three runs, selects the first step, and survives reload (7.970435ms)
+✔ reset stops active speech and turns off auto-read and simulated fallback (2.486333ms)
+✔ reset remains usable in browsers with no native speech API (4.012005ms)
+ℹ tests 12
 ℹ suites 0
-ℹ pass 9
+ℹ pass 12
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 170.76028
+ℹ duration_ms 415.023318

@@ -21,7 +21,7 @@
     <div class="intro"><div><p class="eyebrow">SWE-BR-09-23 · Prototype</p><h1>Focus on the next step.</h1><p>Fictional runs for testing hands-free spoken cues. No real lab procedures or samples.</p></div><span class="demo-label">Demo data</span></div>
     <div class="layout">
       <aside class="panel run-panel" aria-label="Run list">
-        <h2>Run list</h2><p class="muted">Select a practice run.</p>
+        <div class="run-list-heading"><h2>Run list</h2><button id="reset" class="btn subtle small reset-button" type="button" title="Restart all three fictional runs">Reset demo</button></div><p class="muted">Select a practice run, or reset all runs to start again.</p>
         <div id="runs" class="runs"></div>
         <noscript><p>JavaScript is needed to select a run. Example next step: Confirm the fictional run ID.</p></noscript>
         <div class="install-help"><h3>Use as an app</h3><p id="install-note">Open your browser menu and choose Install app, Add to Dock, or Add to Home Screen. If unavailable, bookmark this page.</p></div>
@@ -43,7 +43,6 @@
     <details class="panel diagnostics"><summary>Accessibility &amp; browser checks</summary><div class="diag-inner"><label class="switch-row"><input type="checkbox" id="force-text"><span><strong>Simulate unavailable speech</strong><small>Test the text-only fallback without modifying browser settings.</small></span></label>
       <dl><dt>Speech API</dt><dd id="api-result">Checking</dd><dt>Available voices</dt><dd id="voices">Checking</dd><dt>Service worker</dt><dd id="sw-status">Checking</dd><dt>Display mode</dt><dd id="display-mode">Checking</dd></dl>
       <p class="muted">Text remains visible even if audio cannot play. No microphone is requested. Voice availability depends on the browser and device.</p>
-      <button id="reset" class="btn subtle" type="button">Reset demo progress</button>
     </div></details>
   </main>
   <footer class="shell footer">BenchCue · Fictional demonstration only · Never use this as a real laboratory protocol.</footer>

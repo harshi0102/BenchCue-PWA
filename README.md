@@ -4,12 +4,17 @@
 
 BenchCue is a dependency-free progressive web app (PWA). It displays three fabricated runs and their next steps. It has no accounts, backend, real laboratory procedures, sample data, or microphone access.
 
-# Live Link:
+## Live link
+
 https://bench-cue-pwa.vercel.app/
+
+## Reset the demo
+
+Click **Reset demo** next to the Run list heading at any time. It resets all three fictional runs to 0%, returns to the first step of **Label review**, cancels active speech, switches off auto-read and simulated unavailable speech, and saves the clean state locally. Reloading after reset starts from the beginning. The action affects only this demo, not other browser data.
 
 ## Start on Windows
 
-1. Extract the ZIP. Open the `BenchCue` folder in VS Code.
+1. Clone the GitHub repository or extract the ZIP. Open the folder containing `server.mjs` in VS Code.
 2. In VS Code's terminal (PowerShell or Command Prompt), run:
    ```powershell
    node server.mjs
@@ -25,19 +30,24 @@ Do not open index.html as a file if testing PWA installation or offline behavior
 
 ## Test using two real browsers
 
-Use Chrome and Edge (or Firefox). In each, reset the demo, check the exact browser version, then:
+Use Chrome and Edge (or Firefox). In each, click **Reset demo**, check the exact browser version, then:
 - Observe the current next-step card; click **Read step aloud**; listen for the exact spoken words and check the status.
 - Enable automatic cues. Complete a step and verify whether the newly selected step is spoken without a second read button click. Confirm that speaking never completes a step.
 - Click **Stop speech** during a spoken cue, if available. Switch runs quickly and check that no old cue continues.
 - Force text-only fallback, advance to the next step and confirm the text updates.
 - Refresh and check progress restoration.
+- Advance more than one run, then click **Reset demo**. Confirm all runs return to 0%, the first step is selected, speech stops, and the reset survives a refresh.
 - If install is offered, install and relaunch. Verify standalone display mode. With the app loaded once, test offline by disabling network in browser developer tools, then reload; speech may still be unavailable offline.
 
 Record what actually happens in `Browser-Test-Report.md`. The supplied report documents **one** real browser test in cloud Chrome, plus a simulated fallback. A second browser, native audible output, actual OS installation and offline reload need verification on a real device; do not mark these as passed without testing.
 
 ## Automated logic tests
 
-Run `npm test` (or `node --test tests/app.test.cjs`). Tests use a simulated document and speech adapter, not a real second browser or actual audio. No npm installation is required.
+Run `npm test` (or `node --test tests/app.test.cjs`). Tests use a simulated document and speech adapter, not a real second browser or actual audio. No npm installation is required. The reset feature is covered by automated tests for all run progress, speech cancellation, preference restoration, and persistence.
+
+## Deploy to Vercel
+
+Import the GitHub repository, choose **Other** as the application preset, set the output directory to `dist`, leave the build and install commands empty (override them), and deploy. No environment variables are required. An updated service worker cache version allows previously installed PWAs to pick up new files; reopen or refresh the app after publication.
 
 ## Structure
 
