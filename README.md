@@ -4,6 +4,9 @@
 
 BenchCue is a dependency-free progressive web app (PWA). It displays three fabricated runs and their next steps. It has no accounts, backend, real laboratory procedures, sample data, or microphone access.
 
+# Live Link:
+https://bench-cue-pwa.vercel.app/
+
 ## Start on Windows
 
 1. Extract the ZIP. Open the `BenchCue` folder in VS Code.
