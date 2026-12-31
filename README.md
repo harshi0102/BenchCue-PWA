@@ -1,5 +1,6 @@
 # BenchCue — installable lab-run checklist
 
+
 **Assignment:** SWE-BR-09-23 | **Prototype:** Fictional run list and optional spoken cues
 
 BenchCue is a dependency-free progressive web app (PWA). It displays three fabricated runs and their next steps. It has no accounts, backend, real laboratory procedures, sample data, or microphone access.
@@ -7,6 +8,9 @@ BenchCue is a dependency-free progressive web app (PWA). It displays three fabri
 ## Live link
 
 https://bench-cue-pwa.vercel.app/
+# Video Link
+https://www.loom.com/share/0ac6196e05734ba9b7c16ed04297f6bf
+
 
 ## Reset the demo
 
