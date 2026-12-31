@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112c2c">
+  <meta name="description" content="A fictional lab-run checklist and optional spoken next-step cue.">
+  <title>BenchCue | Run checklist</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner">
+    <div class="brand"><span aria-hidden="true" class="mark">B</span><div><strong>BenchCue</strong><small>Run checklist</small></div></div>
+    <div class="top-actions"><span class="network" id="network">Checking connection</span><button id="install" class="btn small" type="button" hidden>Install app</button></div>
+  </div></header>
+  <main class="shell">
+    <div class="intro"><div><p class="eyebrow">SWE-BR-09-23 · Prototype</p><h1>Focus on the next step.</h1><p>Fictional runs for testing hands-free spoken cues. No real lab procedures or samples.</p></div><span class="demo-label">Demo data</span></div>
+    <div class="layout">
+      <aside class="panel run-panel" aria-label="Run list">
+        <h2>Run list</h2><p class="muted">Select a practice run.</p>
+        <div id="runs" class="runs"></div>
+        <noscript><p>JavaScript is needed to select a run. Example next step: Confirm the fictional run ID.</p></noscript>
+        <div class="install-help"><h3>Use as an app</h3><p id="install-note">Open your browser menu and choose Install app, Add to Dock, or Add to Home Screen. If unavailable, bookmark this page.</p></div>
+      </aside>
+      <section class="panel protocol-panel" aria-labelledby="run-heading">
+        <div class="run-top"><div><p class="eyebrow" id="run-id">RUN-001</p><h2 id="run-heading">Label review</h2></div><span class="pill" id="run-status">In progress</span></div>
+        <div class="progress-label"><span id="progress-text">0 of 4 complete</span><span id="progress-percent">0%</span></div>
+        <progress id="progress" value="0" max="4" aria-label="Run progress"></progress>
+        <div class="step-card"><div class="step-meta"><span id="step-label">NEXT STEP · 1 OF 4</span><span id="step-state">Ready</span></div><h3 id="step-title" tabindex="-1">Confirm the run ID</h3><p id="step-text">Check that the fictional run identifier matches the label in this demo.</p></div>
+        <div class="speech-settings">
+          <label class="switch-row"><input type="checkbox" id="auto-read"><span><strong>Speak each next step automatically</strong><small>One tap enables spoken cues; advance only when you are ready.</small></span></label>
+          <div class="speech-actions"><button id="read" class="btn" type="button">Read step aloud</button><button id="stop" class="btn subtle" type="button" disabled>Stop speech</button></div>
+          <p id="speech-status" class="status" role="status" aria-live="polite">Checking speech availability…</p>
+        </div>
+        <div class="advance"><button id="back" class="btn subtle" type="button" disabled>Previous step</button><button id="next" class="btn primary" type="button">Complete &amp; next</button></div>
+        <div class="checklist"><h3>Protocol checklist</h3><ol id="steps"></ol></div>
+      </section>
+    </div>
+    <details class="panel diagnostics"><summary>Accessibility &amp; browser checks</summary><div class="diag-inner"><label class="switch-row"><input type="checkbox" id="force-text"><span><strong>Simulate unavailable speech</strong><small>Test the text-only fallback without modifying browser settings.</small></span></label>
+      <dl><dt>Speech API</dt><dd id="api-result">Checking</dd><dt>Available voices</dt><dd id="voices">Checking</dd><dt>Service worker</dt><dd id="sw-status">Checking</dd><dt>Display mode</dt><dd id="display-mode">Checking</dd></dl>
+      <p class="muted">Text remains visible even if audio cannot play. No microphone is requested. Voice availability depends on the browser and device.</p>
+      <button id="reset" class="btn subtle" type="button">Reset demo progress</button>
+    </div></details>
+  </main>
+  <footer class="shell footer">BenchCue · Fictional demonstration only · Never use this as a real laboratory protocol.</footer>
+</body>
+</html>

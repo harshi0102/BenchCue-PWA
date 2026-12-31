@@ -1,0 +1,17 @@
+✔ run list loads and selecting a different run updates next step (5.479087ms)
+✔ manual read speaks exact current step without completing it (1.584127ms)
+✔ automatic reading speaks current step then next explicitly selected step (1.410781ms)
+✔ missing native API disables speech but next step remains usable (1.070795ms)
+✔ native synthesis error switches to text and disables automatic cue (1.222976ms)
+✔ no speech start triggers timeout and fallback (1.07526ms)
+✔ stop cancels pending speech and leaves checklist unchanged (1.796294ms)
+✔ forced text fallback remains enabled across step changes (1.146356ms)
+✔ run completion, previous step and persistence work (4.70456ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.76028
